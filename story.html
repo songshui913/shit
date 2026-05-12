@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>故事线</title>
+    <link rel="stylesheet" href="css/story.css">
+</head>
+<body>
+    <main class="story-shell">
+        <section id="menu-screen" class="menu-screen" aria-label="故事首页">
+            <div class="menu-vignette"></div>
+            <div class="menu-panel">
+                <p class="menu-kicker">OC WORLD ARCHIVE</p>
+                <h1>西幻世界</h1>
+                <div class="menu-actions" aria-label="剧情菜单">
+                    <button class="fantasy-button" id="start-story" type="button">开始剧情</button>
+                    <button class="fantasy-button" id="continue-story" type="button">继续剧情</button>
+                    <button class="fantasy-button" id="role-archive" type="button">人员档案</button>
+                    <button class="fantasy-button" id="credits-button" type="button">制作名单</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="game-screen" class="game-screen is-hidden" aria-label="剧情播放">
+            <div id="background"></div>
+            <div id="miantext"></div>
+            <div id="characterleft"></div>
+            <div id="character"></div>
+
+            <div id="dialogue-box" aria-live="polite">
+                <div id="speaker"></div>
+                <div id="text-content"></div>
+            </div>
+
+            <div id="interact-hint">点击屏幕继续...</div>
+        </section>
+
+        <div id="modal-overlay" class="modal-overlay is-hidden" role="dialog" aria-modal="true">
+            <div class="story-modal">
+                <div id="modal-text" class="modal-text"></div>
+                <button id="modal-close" class="modal-close is-hidden" type="button">关闭</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/story.js"></script>
+</body>
+</html>

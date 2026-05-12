@@ -1,0 +1,283 @@
+/* 全局样式 */
+* {/*是通用选择器，表示选择所有元素*/
+    margin: 0;/*将所有元素的外边距设置为0，消除浏览器默认的外边距*/
+    padding: 0;/*将所有元素的内边距设置为0，消除浏览器默认的内边距*/
+    box-sizing: border-box;/*将所有元素的盒模型设置为border-box，使得元素的宽度和高度包括内边距和边框，方便布局*/
+}
+/* 导航栏 */
+header {/*选择header元素，表示页面的头部区域，通常包含导航栏*/
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);/*为导航栏添加一个轻微的阴影效果，使其与背景区分开来*/
+    position: sticky;/*将导航栏设置为sticky，使其在页面滚动时保持在顶部*/
+    top: 0;/*设置导航栏距离页面顶部为0，使其紧贴顶部*/
+    z-index: 100;/*设置导航栏的层级为100，确保它在其他元素之上显示*/
+}
+.nav-container {
+    max-width: 1200px;/*设置导航栏内容的最大宽度为1200px，防止在大屏幕上过于宽松*/
+    margin: 0 auto;/*将导航栏内容水平居中*/
+    display: flex;
+    justify-content: space-between;/*将导航栏内容分散对齐，左侧和右侧分别对齐*/
+    align-items: center;
+    padding: 1rem 1rem;
+}
+.nav-logo {
+    font-size: 1.5rem;/*设置导航栏logo的字体大小为1.5rem，适合标题使用*/
+    font-weight: bold;/*设置导航栏logo的字体加粗，使其更突出*/
+    color: #333;
+    text-decoration: none;/*去掉导航栏logo的下划线，使其看起来更简洁*/
+    transition: color 0.3s ease;/*为导航栏logo添加颜色过渡效果，使其在鼠标悬停时颜色变化更平滑*/
+}
+.nav-logo:hover {
+    color: #007bff;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;/*去掉导航菜单的默认列表样式，使其看起来更简洁*/
+    gap: 2rem;/*设置导航菜单项之间的间距为2rem，使其看起来更有层次感*/
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #007bff;
+}
+/* 容器 */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+body {
+    color: #333333;
+    line-height: 1.5;
+}
+
+ /* 装饰性星尘 */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: 55px 55px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* 页眉区域 */
+.hero {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.hero h3 {
+    font-size: 3.5rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #F5E7D9, #C0B9DD, #9F9ACE);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.hero p {
+    font-size: 1.05rem;
+    max-width: 620px;
+    margin: 0.8rem auto 0;
+    color: #B9B4D4;
+    border-top: 1px solid rgba(200, 190, 220, 0.25);
+    display: inline-block;
+    padding-top: 0.8rem;
+    backdrop-filter: blur(2px);
+}
+
+/* 网格卡片区：2x2 优雅布局 */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+/* 世界卡片 */
+.world-card {
+    background: #FAF9F6);
+    backdrop-filter: blur(12px);
+    border-radius: 2rem;
+    border: 1px solid rgba(210, 190, 255, 0.2);
+    box-shadow: 0 20px 35px -12px rgba(0,0,0,0.4);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.3s ease;
+}
+
+.world-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 28px 38px -14px rgba(0,0,0,0.6);
+    border-color: rgba(210, 190, 255, 0.5);
+    background: rgba(25, 22, 42, 0.75);
+}
+
+/* 世界顶部条纹与标识 */
+.world-header {
+    padding: 1.2rem 1.5rem 0.8rem;
+    border-bottom: 1px solid rgba(255,255,240,0.1);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.world-name {
+    font-size: 1.7rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    background: linear-gradient(120deg, #EBD9B0, #D6C8FF);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.world-icon {
+    font-size: 1.4rem;
+    opacity: 0.8;
+    color: #C6BCF0;
+}
+
+/* 角色主体 */
+.character {
+    padding: 1.5rem 1.5rem 1.8rem;
+}
+
+/* 头像区域 */
+.avatar-section {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+.avatar {
+    width: 85px;
+    height: 85px;
+    background: linear-gradient(145deg, #2A254B, #171530);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 14px rgba(0,0,0,0.3), inset 0 0 0 2px rgba(245, 235, 255, 0.2);
+    font-size: 2.6rem;
+    font-weight: 500;
+    color: #F0E9FF;
+    transition: all 0.2s;
+}
+img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* 不同世界配色微调 */
+.world-card[data-world="xiyangyang"] .avatar { background: linear-gradient(135deg, #2f2a46, #1f1c35); box-shadow: 0 0 0 2px #B5A9E2; }
+.world-card[data-world="xiongchumo"] .avatar { background: linear-gradient(135deg, #3e2a3e, #241b30); box-shadow: 0 0 0 2px #C7A4B7; }
+.world-card[data-world="babi"] .avatar { background: linear-gradient(135deg, #1f3944, #10212b); box-shadow: 0 0 0 2px #7DABBF; }
+.world-card[data-world="xiaohuaxian"] .avatar { background: linear-gradient(135deg, #34294f, #1C1738); box-shadow: 0 0 0 2px #C2B0F0; }
+
+.character-info h2 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    color: #FCF9F0;
+}
+
+.character-title {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #2C3E50;
+    margin-top: 0.2rem;
+    font-weight: 400;
+}
+
+/* 性格标签 */
+.traits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0 1.2rem;
+}
+
+.trait {
+    background: rgba(220, 200, 255, 0.12);
+    backdrop-filter: blur(2px);
+    padding: 0.25rem 0.8rem;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border: 0.5px solid rgba(210, 180, 255, 0.4);
+    color: #E6DEFC;
+}
+
+/* 生平文字 */
+.biography {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #D6D0EA;
+    border-left: 2px solid rgba(200, 180, 250, 0.5);
+    padding-left: 1rem;
+    margin-top: 0.25rem;
+}
+
+.biography p {
+    margin-bottom: 0.5rem;
+}
+
+.biography strong {
+    color: #F0E3B0;
+    font-weight: 500;
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(210, 190, 255, 0.4), transparent);
+    margin: 0.8rem 0;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #817bba;
+}
+::-webkit-scrollbar-thumb {
+    background: #5f539b;
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 1rem;
+    background-color: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+}
+@media (max-width: 760px) {
+    body { padding: 1rem; }
+    .hero h1 { font-size: 2.4rem; }
+    .avatar { width: 60px; height: 60px; font-size: 1.6rem; }
+    .character-info h3 { font-size: 1.2rem; }
+}
