@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>世界观</title>
+    <link rel="stylesheet" href="css/world.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="nav-logo">oc世界记录档案</a>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">首页</a></li>
+                    <li><a href="world.html" class="nav-link active">世界观</a></li>
+                    <li><a href="role.html" class="nav-link">人员档案</a></li>
+                    <li><a href="story.html" class="nav-link">故事线</a></li>
+                    <li><a href="update.html" class="nav-link">更新日志</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main class="container">
+        <section class="world 1">
+            <h1>西幻</h1>
+            <h5>这里是oc世界的详细设定和背景故事。欢迎来到这个充满魔法和奇迹的世界。</h5>
+            <div id="story-container1"></div>
+            <script>
+                // 脚本放在div后面
+                fetch('./story/1.txt')
+                .then(response => response.text())
+                .then(text => {
+                    const paragraphs = text.split(/\n\s*\n/);
+                    const container = document.getElementById('story-container1');
+                    container.innerHTML = paragraphs.map(p => `<p>${p.trim()}</p>`).join('');
+                })
+                .catch(err => {
+                    console.error('读取失败:', err);
+                    const container = document.getElementById('story-container');
+                    container.innerText = '无法加载1.txt，请确保文件存在且已部署到服务器。';
+                });
+            </script>
+        </section>
+        <section class="world 2">
+            <h1>玄幻</h1>
+            <h5>这里是oc世界的详细设定和背景故事。欢迎来到这个充满魔法和奇迹的世界。</h5>
+            <div id="story-container2"></div>
+            <script>
+                // 脚本放在div后面
+                fetch('./story/2.txt')
+                .then(response => response.text())
+                .then(text => {
+                    const paragraphs = text.split(/\n\s*\n/);
+                    const container = document.getElementById('story-container2');
+                    container.innerHTML = paragraphs.map(p => `<p>${p.trim()}</p>`).join('');
+                })
+                .catch(err => {
+                    console.error('读取失败:', err);
+                    const container = document.getElementById('story-container2');
+                    container.innerText = '无法加载2.txt，请确保文件存在且已部署到服务器。';
+                });
+            </script>
+        </section>
+        <section class="world 3">
+            <h1>现代</h1>
+            <p>这里是oc世界的详细设定和背景故事。欢迎来到这个充满现代科技和生活的世界。</p>
+        </section>
+        <section class="world 4">
+            <h1>童话</h1>
+            <p>这里是oc世界的详细设定和背景故事。欢迎来到这个充满想象力和童真的世界。</p>
+        </section>
+
+    </main>
+    <footer>
+        <p>&copy; 2026 幽州台工作室. 保留所有权利。</p>
+    </footer>
+</body>
+</html>
